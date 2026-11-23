@@ -11,6 +11,8 @@
 
 This page compares OCR engines for Burmese and Pāḷi pages in [book search](https://github.com/winmetta/winmetta-platform/blob/f497ccc5592f05eb5075daa45ea219eab813f3db/docs/book-search.md). It covers local Tesseract (the current engine), Google Cloud Vision, Gemini 3.1 Flash-Lite and Gemini 3.5 Flash-Lite through Vertex AI, and two command-line AI agents. The aim is to choose a default engine and a fallback. All runs took place on 2026-11-22. The scores are provisional: no Burmese reader has proofread the reference transcriptions yet.
 
+[Burmese OCR review · Win Metta.pdf](https://github.com/user-attachments/files/35264653/Burmese.OCR.review.Win.Metta.pdf)
+
 ## Table of contents
 
 - [Summary](#summary)
