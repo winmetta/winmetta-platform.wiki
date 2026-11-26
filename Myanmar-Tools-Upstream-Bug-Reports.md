@@ -11,7 +11,7 @@
 | Date created | 2026-11-26                                  |
 | Last updated | 2026-11-26                                  |
 
-Record of two bugs found in Google's [myanmar-tools](https://github.com/google/myanmar-tools) 1.1.3 while building the [`@winmetta/myanmar-convert`](https://github.com/winmetta/winmetta-platform/tree/88ce91591675af35f4481ad0fa2490eca5a61729/packages/myanmar-convert) package, and of whether they have been reported. **Neither has been reported yet.** The maintainer decided on 2026-11-26 to hold the reports; the two issue texts below are ready to file when that changes. The package works around both in its own code and does not patch the library ([design doc §5.4](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/docs/myanmar-converter.md)).
+Record of two bugs found in Google's [myanmar-tools](https://github.com/google/myanmar-tools) 1.1.3 while building the [`@winmetta/myanmar-convert`](https://github.com/winmetta/winmetta-platform/tree/88ce91591675af35f4481ad0fa2490eca5a61729/packages/myanmar-convert) package, and of whether they have been reported. **Both were reported on 2026-11-26:** [#124](https://github.com/google/myanmar-tools/issues/124) and [#125](https://github.com/google/myanmar-tools/issues/125). The sections below are the write-up behind the reports. The package works around both in its own code and does not patch the library ([design doc §5.4](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/docs/myanmar-converter.md)).
 
 ## Table of contents
 
@@ -24,12 +24,12 @@ Record of two bugs found in Google's [myanmar-tools](https://github.com/google/m
 
 ## Reporting status
 
-| Bug                            | Direction        | Reported | Upstream issue | Workaround in the package                                                                                                                                             |
-| ------------------------------ | ---------------- | -------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. ေ after a stacked consonant | Unicode → Zawgyi | no       | none           | [`unicodeToZawgyiStackedE`](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/packages/myanmar-convert/src/zawgyi-fixes.ts) |
-| 2. lone ၄ becomes ၎            | Zawgyi → Unicode | no       | none           | [`protectLoneFour`](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/packages/myanmar-convert/src/zawgyi-fixes.ts)         |
+| Bug                            | Direction        | Reported        | Upstream issue                                                                 | Workaround in the package                                                                                                                                             |
+| ------------------------------ | ---------------- | --------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. ေ after a stacked consonant | Unicode → Zawgyi | yes, 2026-11-26 | [google/myanmar-tools#124](https://github.com/google/myanmar-tools/issues/124) | [`unicodeToZawgyiStackedE`](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/packages/myanmar-convert/src/zawgyi-fixes.ts) |
+| 2. lone ၄ becomes ၎            | Zawgyi → Unicode | yes, 2026-11-26 | [google/myanmar-tools#125](https://github.com/google/myanmar-tools/issues/125) | [`protectLoneFour`](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/packages/myanmar-convert/src/zawgyi-fixes.ts)         |
 
-Searched the upstream issue list on 2026-11-26 for "stacked", "kinzi", "104E", "၎" and "ဒ္ဒေ" and found no existing report. Related closed issues about wrong conversions: #21, #26, #30. When a report is filed, record its number and date in this table and change Status to published.
+Searched the upstream issue list on 2026-11-26 for "stacked", "kinzi", "104E", "၎" and "ဒ္ဒေ" and found no existing report. Related closed issues about wrong conversions: #21, #26, #30.
 
 ## Bug 1: vowel sign E after a stacked consonant
 
