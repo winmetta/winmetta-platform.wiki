@@ -19,6 +19,7 @@ Record of two bugs found in Google's [myanmar-tools](https://github.com/google/m
 - [Bug 1: vowel sign E after a stacked consonant](#bug-1-vowel-sign-e-after-a-stacked-consonant)
 - [How the package works around bug 1](#how-the-package-works-around-bug-1)
 - [Bug 2: a lone digit four becomes an abbreviation sign](#bug-2-a-lone-digit-four-becomes-an-abbreviation-sign)
+- [Tested on upstream main](#tested-on-upstream-main)
 - [Before filing](#before-filing)
 
 ## Reporting status
@@ -86,13 +87,28 @@ const tools = require("myanmar-tools");
 const c = new tools.ZawgyiConverter();
 
 c.zawgyiToUnicode("အပိုင္း ၄"); // 'အပိုင်း ၎'   (U+1044 became U+104E)
-c.zawgyiToUnicode("၄"); // '၎'
+c.zawgyiToUnicode("၄ ခု"); // '၎ ခု'
+c.zawgyiToUnicode("က၄"); // 'က၎'
+
+c.zawgyiToUnicode("၄"); // '၄'  (alone: fine)
+c.zawgyiToUnicode("အပိုင္း ၄ ခု"); // 'အပိုင်း ၄ ခု'  (fine here)
 ```
 
-Expected: the digit stays ၄ (U+1044). Zawgyi typists write ၎င်း as ၄င်း, so converting U+1044 to U+104E makes sense when it is followed by င်း, but not for a number on its own, such as a chapter number or a count. The package keeps ၄ unless the next character is a digit or င.
+Expected: the digit stays ၄ (U+1044) in all of these. Whether it changes depends on what surrounds it, so the same digit is kept in one sentence and changed in another. Zawgyi typists write ၎င်း as ၄င်း, so converting U+1044 to U+104E makes sense when it is followed by င်း, but not for a number on its own, such as a chapter number or a count. The package keeps ၄ unless the next character is a digit or င.
+
+## Tested on upstream main
+
+On 2026-11-26 both bugs were reproduced on upstream `main` (commit `13e4af6`, 2024-03-26, the latest commit; it is the 1.2.0 source, which npm publishes unbuilt). The project's own build needs old dev dependencies (including a PhantomJS download), so the converter was built without it: the three rule files in `clients/js/resources/` were substituted into `src/zawgyi_converter.ts` the way `gulpfile.js` does, then compiled with a current TypeScript compiler. This tested the converter only, not the detector.
+
+Every input below gave identical output on that build and on npm 1.1.3:
+
+- **Bug 1:** `နိဒ္ဒေသ`, `ဒ္ဒေ`, `ပက္ခေ` and `စက္ကေ` still get ေ after the stacked glyph, and `နိဒ္ဒေသ` does not round-trip.
+- **Bug 2:** `အပိုင္း ၄`, `၄ ခု` and `က၄` still convert ၄ to ၎, while `၄` alone and `အပိုင္း ၄ ခု` keep it.
+
+So the issues can say they reproduce on `main` as well as on 1.1.3. Not tested: the C++, Java, PHP and other clients, which share the rules but were not run.
 
 ## Before filing
 
-- Test the upstream main branch, not only npm 1.1.3: the conversion rules there may differ, and the fix may belong in the CLDR transform rules that myanmar-tools copies. Say so in the issue if the rule is shared.
+- Done on 2026-11-26: upstream `main` was tested, see [Tested on upstream main](#tested-on-upstream-main). Both bugs are still there. The fix may belong in the CLDR transform rules that myanmar-tools copies (`genconvert/`); say so in the issue if you confirm the rule is shared.
 - The issues are filed from the GitHub account of whoever files them. Keep them generic: no mention of Win Metta books, teachers or internal systems.
 - File each bug as its own issue.
