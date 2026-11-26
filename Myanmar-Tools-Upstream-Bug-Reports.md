@@ -17,6 +17,7 @@ Record of two bugs found in Google's [myanmar-tools](https://github.com/google/m
 
 - [Reporting status](#reporting-status)
 - [Bug 1: vowel sign E after a stacked consonant](#bug-1-vowel-sign-e-after-a-stacked-consonant)
+- [How the package works around bug 1](#how-the-package-works-around-bug-1)
 - [Bug 2: a lone digit four becomes an abbreviation sign](#bug-2-a-lone-digit-four-becomes-an-abbreviation-sign)
 - [Before filing](#before-filing)
 
@@ -47,6 +48,34 @@ c.zawgyiToUnicode(zawgyi); // 'နိဒ္ဒသေ'  (U+1012 U+1039 U+1012 U+1
 Expected: ေ before the syllable (`ဒ္ဒေ` → U+1031 U+1012 U+1075), which is what `zawgyiToUnicode` accepts: `c.zawgyiToUnicode('ေဒၵ') === 'ဒ္ဒေ'`.
 
 Also seen with `ပက္ခေ` and `စက္ကေ` (ေ left after the stacked glyph). Versions: npm `myanmar-tools` 1.1.3 (1.2.0 on npm ships unbuilt sources and cannot be loaded, which may be worth a separate report).
+
+## How the package works around bug 1
+
+Zawgyi stores a syllable in the order you see it, so ေ comes first. Unicode stores it in spoken order: consonant, stacked consonant, medials, then ေ. For `ဒ္ဒေ`:
+
+| Encoding       | Order of the code points                                |
+| -------------- | ------------------------------------------------------- |
+| Unicode        | ဒ (U+1012), virama (U+1039), ဒ (U+1012), ေ (U+1031)     |
+| Correct Zawgyi | ေ (U+1031), ဒ (U+1012), ၵ (U+1075, the stacked ဒ glyph) |
+
+For ordinary syllables the library moves ေ to the front correctly. For a syllable with a stacked consonant it leaves ေ after the stacked glyph (ဒ, U+1075, ေ). In `နိဒ္ဒေသ` that puts ေ between the stacked glyph and သ, so reading the Zawgyi back attaches ေ to သ and gives `နိဒ္ဒသေ`.
+
+**Why the text is split first.** Moving every ေ that follows a stacked glyph to the front breaks `ဓမ္မစေ`: the stacked glyph is in ဓမ္မ, but the ေ belongs to the next letter စ, and the library already puts it before စ correctly. The fix has to know which syllable owns the ေ.
+
+**What [`unicodeToZawgyiStackedE`](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/packages/myanmar-convert/src/zawgyi-fixes.ts) does:**
+
+1. A pattern finds only syllables written as base consonant, virama, consonant, any medials (ျ ြ ွ ှ), then ေ, then any trailing vowels and marks. In `ဓမ္မစေ` the ေ comes after စ, not after the stack, so that text is not matched.
+2. The text is split into matched syllables and everything else, and each piece goes through the library separately.
+3. In each matched piece, a second pattern looks for the Zawgyi base glyph, the stacked glyph or glyphs, then ေ, and moves the ေ in front of the base. The base can be a short form, as in `န္တေ`, where န uses U+108F.
+4. Unmatched pieces stay exactly as the library produced them, so everything else behaves as before.
+
+### Checks and limits
+
+- [`zawgyi-fixes.test.ts`](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/packages/myanmar-convert/src/zawgyi-fixes.test.ts) checks that the library bug still exists (so a library fix will make it fail and tell us to remove the workaround), that five words round-trip (`နိဒ္ဒေသ`, `အစိန္တေယျ`, `ဗုဒ္ဓဃောသ`, `ပါတိမောက္ခမေဒိနီ`, `ဓမ္မစေတီ`), and that `ဓမ္မစေ` is unchanged.
+- In the library-title round trip (2026-11-25), 1,854 of 1,862 titles came back unchanged through Zawgyi.
+- The fix covers only the shape above; a rare syllable shape could still come out wrong.
+- Converting the matched syllables on their own assumes the library's output for a syllable does not depend on its neighbours. That held in all tests but is not proved in general.
+- A Burmese reader should check the Pāḷi items of the [review sheet](https://github.com/winmetta/winmetta-platform/blob/88ce91591675af35f4481ad0fa2490eca5a61729/docs/myanmar-converter-review.md) in the Zawgyi-One font before go-live.
 
 ## Bug 2: a lone digit four becomes an abbreviation sign
 
