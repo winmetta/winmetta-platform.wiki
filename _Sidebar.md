@@ -8,3 +8,7 @@
 - [Books with a usable text layer](Book-Search-Library-Books-Text)
 - [Legacy-font and Zawgyi books](Book-Search-Library-Books-Legacy-Zawgyi)
 - [Scanned books](Book-Search-Library-Books-Scanned)
+
+**Burmese text converter**
+
+- [myanmar-tools bug reports](Myanmar-Tools-Upstream-Bug-Reports)

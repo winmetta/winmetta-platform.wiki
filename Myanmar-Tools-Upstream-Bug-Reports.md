@@ -6,7 +6,7 @@
 | ------------ | ------------------------------------------- |
 | Category     | Burmese text converter                      |
 | Tags         | myanmar-tools, zawgyi, upstream, bug-report |
-| Status       | draft                                       |
+| Status       | published                                   |
 | Created by   | Anthropic — Claude Sonnet 5.5               |
 | Date created | 2026-11-26                                  |
 | Last updated | 2026-11-26                                  |
