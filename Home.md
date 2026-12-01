@@ -7,7 +7,7 @@
 | Status       | published                      |
 | Created by   | ALO                            |
 | Date created | 2026-11-22                     |
-| Last updated | 2026-11-26                     |
+| Last updated | 2026-11-30                     |
 
 Welcome to the winmetta-platform wiki. It holds research notes and findings for the [winmetta-platform](https://github.com/winmetta/winmetta-platform) repository. The repository's own docs remain the reference for how the platform works.
 
@@ -16,6 +16,7 @@ Welcome to the winmetta-platform wiki. It holds research notes and findings for 
 - [Overview](#overview)
 - [Book search](#book-search)
 - [Burmese text converter](#burmese-text-converter)
+- [Pāḷi dictionary](#pāḷi-dictionary)
 
 ## Overview
 
@@ -31,3 +32,7 @@ Welcome to the winmetta-platform wiki. It holds research notes and findings for 
 ## Burmese text converter
 
 - [myanmar-tools upstream bug reports](Myanmar-Tools-Upstream-Bug-Reports): two bugs found in Google's myanmar-tools while building the converter package, with a ready-to-file issue text for each and a record of whether they have been reported (not yet, as of 2026-11-26).
+
+## Pāḷi dictionary
+
+- [Pāḷi dictionary: library page mapping](Pali-Dictionary-Library-Page-Mapping): how the dictionary's index entries map to the book PDFs in the Dhamma Library, with every volume's page offset, the six volumes the library lacks (14b, 14c, 22 to 25), and how Tesseract Burmese and a spot check by eye were used to verify the pages.

@@ -6,7 +6,7 @@
 | ------------ | -------------------------------------------------------------------- |
 | Category     | Pāḷi dictionary                                                      |
 | Tags         | pali-dictionary, dhamma-library, page-links, tesseract, ocr, burmese |
-| Status       | draft                                                                |
+| Status       | published                                                            |
 | Created by   | Anthropic — Claude Sonnet 5.5                                        |
 | Date created | 2026-11-30                                                           |
 | Last updated | 2026-11-30                                                           |

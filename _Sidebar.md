@@ -12,3 +12,7 @@
 **Burmese text converter**
 
 - [myanmar-tools bug reports](Myanmar-Tools-Upstream-Bug-Reports)
+
+**Pāḷi dictionary**
+
+- [Library page mapping](Pali-Dictionary-Library-Page-Mapping)
