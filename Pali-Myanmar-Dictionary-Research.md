@@ -4,10 +4,10 @@
 | ------------ | ------------------------------------------------ |
 | Category     | Pāḷi dictionary                                  |
 | Tags         | pali, dictionary, burmese, f008, sqlite, dataset |
-| Status       | draft                                            |
+| Status       | published                                        |
 | Created by   | Google — Gemini 4 Hydrogen                       |
 | Date created | 2026-11-26                                       |
-| Last updated | 2026-11-27                                       |
+| Last updated | 2026-12-01                                       |
 
 Comprehensive research and forensic audit of Pāḷi–Myanmar (ပါဠိ-မြန်မာ) and Theravāda Buddhist reference dictionaries for building Win Metta's Pāḷi–Myanmar dictionary mini app and the standalone open-data repository [`winmetta/pali-myanmar-dictionaries`](https://github.com/winmetta/pali-myanmar-dictionaries). Covers the Dhamma Library folder [`f008`](https://app.winmetta.org/my/dhamma-library/folders/f008/) PDF audit, an exhaustive inspection of `6.2 GB` of downloaded open-source databases and corpora across 10 upstream ecosystems, source-book identification, cross-dataset deduplication proofs, schema design, Unicode/transliteration rules, and large-file distribution choices.
 

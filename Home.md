@@ -7,7 +7,7 @@
 | Status       | published                      |
 | Created by   | ALO                            |
 | Date created | 2026-11-22                     |
-| Last updated | 2026-11-30                     |
+| Last updated | 2026-12-01                     |
 
 Welcome to the winmetta-platform wiki. It holds research notes and findings for the [winmetta-platform](https://github.com/winmetta/winmetta-platform) repository. The repository's own docs remain the reference for how the platform works.
 
@@ -36,3 +36,4 @@ Welcome to the winmetta-platform wiki. It holds research notes and findings for 
 ## Pāḷi dictionary
 
 - [Pāḷi dictionary: library page mapping](Pali-Dictionary-Library-Page-Mapping): how the dictionary's index entries map to the book PDFs in the Dhamma Library, with every volume's page offset, the six volumes the library lacks (14b, 14c, 22 to 25), and how Tesseract Burmese and a spot check by eye were used to verify the pages.
+- [Pāḷi–Myanmar dictionary research](Pali-Myanmar-Dictionary-Research): the audit of the Dhamma Library's dictionary folder `f008` (30 PDFs), an inventory of the open-source dictionary databases downloaded from upstream, cross-dataset findings, the source books identified, schema design for the per-source and master databases, Unicode and transliteration rules, large-file hosting options and architecture options for the mini app.
