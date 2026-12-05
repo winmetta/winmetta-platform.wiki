@@ -17,3 +17,4 @@
 
 - [Library page mapping](Pali-Dictionary-Library-Page-Mapping)
 - [Dictionary research](Pali-Myanmar-Dictionary-Research)
+- [Go-live runbook](Pali-Dictionary-Go-Live-Runbook)
