@@ -51,7 +51,7 @@ After the second-round web crawl (`2026-11-26` / `2026-11-27`), **27 of the 30 `
 | **29. ပိဋကတ်သုံးပုံသရုပ်စုံအဘိဓာန် (ဓမ္မဗိမာန်အဖွဲ့)** (1 PDF) | **Yes** | Complete `6,984`-entry Unicode database with canonical citations in [`pndaza/pitaka-sarupa`](https://github.com/pndaza/pitaka-sarupa) (`pitaka_sarupa.db`). |
 | **30. သုတေသနသရုပ်ပြအဘိဓာန် (အရှင်ဩဘာသာဘိဝံသ)** (1 PDF) | **Yes** | Complete `2,269`-entry Unicode database in [`pndaza/tupya-abidan`](https://github.com/pndaza/tupya-abidan) (`tupya.db`). |
 
-Beyond `f008`, the upstream crawl also recovered **five additional Burmese/Pāḷi reference books**: **ဓာတွတ္ထပန်းကုံး** (အရှင်ကုမာရ), **ပါဠိဓာတ်အဘိဓာန်** (ပါဠိပါမောက္ခ ဆရာဉာဏ်), **ပါဠိအဘိဓာန်ချုပ်** (လယ်တီပဏ္ဍိတ ဦးမောင်ကြီး, 1914), **ပိဋကဝတ္ထုလမ်းညွှန်** (Ven. Indobhāsa), **ပိဋကလမ်းညွှန် အတွဲ ၁–၃** (ဆရာတော် ဦးသီဟဗလ), and **အများသုံး မြန်မာ-အင်္ဂလိပ်-ပါဠိ အဘိဓာန်** (ဦးဟုတ်စိန်).
+Beyond `f008`, the upstream crawl also recovered **five additional Burmese/Pāḷi reference books**: **ဓာတွတ္ထပန်းကုံး** (အရှင်ကုမာရ), **ပါဠိဓာတ်အဘိဓာန်** (ပါဠိပါမောက္ခ ဆရာဉာဏ်), **ပါဠိအဘိဓာန်ချုပ်** (လယ်တီပဏ္ဍိတ ဦးမောင်ကြီး, 1914), **ပိဋကဝတ္ထုလမ်းညွှန်** (Ven. Indobhāsa), **ပိဋကလမ်းညွှန် အတွဲ ၁–၃** (ဆရာတော် ဦးသီဟဗလ), and **ဦးဟုတ်စိန် အများသုံး မြန်မာ-အင်္ဂလိပ်-ပါဠိ အဘိဓာန်** (ဦးဟုတ်စိန်).
 
 ---
 
@@ -151,7 +151,7 @@ All extracted sources map cleanly into **11 standalone book / book-group databas
    - **Compilers:** Union of Burma Buddha Sāsana Council & Department for the Promotion and Propagation of the Sāsana, Ministry of Religious Affairs (5 monastic scholar boards including မစိုးရိမ်တိုက်).
    - **Primary inputs:** `pndaza/tipitaka_pali.db` (`book=1`), `pndaza/abidan_new.db`, and `bthar-mx/ocr/*/articles.jsonl`.
    - **Structure:** Headword, homonym number (`ဧ ၁`, `ဧ ၂`), POS (`(ပု)`, `(ထီ)`, `(န)`, `(တိ)`, `(ကြိ)`, `(ဗျ)`), `[viggaha / etymology]`, hierarchical Burmese senses `(၁)/(က)`, canonical & grammatical citations, `volume_code` (`01`–`25`, `4a–c`, `14, 14b, 14c`), `printed_page` (from `တိပိ၊<vol>၊<page>` and `abidan_new.db`), and `pdf_page`.
-2. **`u-hoke-sein` — ပဒတ္ထမဉ္ဇူသာ ပါဠိ-မြန်မာ အဘိဓာန်** _(Book: 4-part lexicon, 1954–1959)_
+2. **`u-hoke-sein` — ဦးဟုတ်စိန် ပဒတ္ထမဉ္ဇူသာ ပါဠိ-မြန်မာ အဘိဓာန်** _(Book: 4-part lexicon, 1954–1959)_
    - **Author:** တရားလွှတ်တော်ရှေ့နေကြီး ဦးဟုတ်စိန် (U Hoke Sein, B.A. Hons., B.L.).
    - **Primary inputs:** `pndaza/tipitaka_pali.db` (`book=2`: `60,782` rows, `58,144` unique headwords), enriched with compound hyphenation (`အဗဒ္ဓ-မုခ`) from `pm3_Pali_Myanmar_Dictionary_@U_Hau_Sein_2018.js`.
    - **Structure:** Headword, POS (`(ပ)`, `(န)`, `(ဣ)`, `(တိ)`), kicca/root formula (`(အ√ဗန္ဓ်+တ)`), concise Burmese meanings, botanical/scientific Latin names (`Calotropis Gigantea`), and English glosses. No printed page numbers in upstream digitizations.
@@ -192,7 +192,7 @@ All extracted sources map cleanly into **11 standalone book / book-group databas
 
 ### Category C — Reverse Lexicon (Burmese → English → Pāḷi)
 
-1. **`u-hoke-sein-mep` — အများသုံး မြန်မာ-အင်္ဂလိပ်-ပါဠိ အဘိဓာန်** _(Book: 1 volume)_
+1. **`u-hoke-sein-mep` — ဦးဟုတ်စိန် အများသုံး မြန်မာ-အင်္ဂလိပ်-ပါဠိ အဘိဓာန်** _(Book: 1 volume)_
    - **Author:** ဦးဟုတ်စိန် (U Hoke Sein).
    - **Primary inputs:** `pndaza/mep.db` (`71,427` Unicode rows with `page_number` `1..1064`), cross-checked with `pndaza/tipitaka_pali.db` `book=8` (`75,810` rows without page numbers).
    - **Structure:** Burmese headword (`က (၁)`), English gloss (`a saddle frame`), Pāḷi equivalents with gender (`ပလျာဏ.သန္ဓာရ (ပ)`), and `page_number`.
