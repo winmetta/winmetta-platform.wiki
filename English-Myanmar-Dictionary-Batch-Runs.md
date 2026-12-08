@@ -1,15 +1,15 @@
 # English–Myanmar dictionary: batch runs, token use and time
 
-| Field        | Value                                                                 |
-| ------------ | --------------------------------------------------------------------- |
-| Category     | English–Myanmar dictionary                                            |
-| Tags         | dictionary, english, burmese, gemini, antigravity, agy, batch, tokens |
-| Status       | published                                                             |
-| Created by   | Anthropic — Claude Sonnet 5.5                                         |
-| Date created | 2026-12-06                                                            |
-| Last updated | 2026-12-08                                                            |
+| Field        | Value                                                    |
+| ------------ | -------------------------------------------------------- |
+| Category     | English–Myanmar dictionary                               |
+| Tags         | dictionary, english, burmese, gemini, agy, batch, tokens |
+| Status       | published                                                |
+| Created by   | Anthropic — Claude Sonnet 5.5                            |
+| Date created | 2026-12-06                                               |
+| Last updated | 2026-12-08                                               |
 
-This page records how the 27 batches of the [english-myanmar-dictionary-data](https://github.com/winmetta/english-myanmar-dictionary-data) repository were generated: how many headwords each batch held, how long it took, how many tokens it used and what went wrong. All 27 batches ran on 2026-12-06 and 2026-12-07 with the Antigravity CLI (`agy`) and the model `gemini-4-hydrogen-low`. Every generated sense is still `unreviewed` machine output. Neither the English senses nor the Burmese text has been checked by a Burmese reader.
+This page records how the 27 batches of the [english-myanmar-dictionary-data](https://github.com/winmetta/english-myanmar-dictionary-data) repository were generated: how many headwords each batch held, how long it took, how many tokens it used and what went wrong. All 27 batches ran on 2026-12-06 and 2026-12-07 with the `agy` command-line tool and the model `gemini-4-hydrogen-low`. Every generated sense is still `unreviewed` machine output. Neither the English senses nor the Burmese text has been checked by a Burmese reader.
 
 ## Table of contents
 
