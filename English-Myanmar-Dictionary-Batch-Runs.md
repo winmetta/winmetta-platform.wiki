@@ -4,10 +4,10 @@
 | ------------ | --------------------------------------------------------------------- |
 | Category     | English–Myanmar dictionary                                            |
 | Tags         | dictionary, english, burmese, gemini, antigravity, agy, batch, tokens |
-| Status       | draft                                                                 |
+| Status       | published                                                             |
 | Created by   | Anthropic — Claude Sonnet 5.5                                         |
 | Date created | 2026-12-06                                                            |
-| Last updated | 2026-12-07                                                            |
+| Last updated | 2026-12-08                                                            |
 
 This page records how the 27 batches of the [english-myanmar-dictionary-data](https://github.com/winmetta/english-myanmar-dictionary-data) repository were generated: how many headwords each batch held, how long it took, how many tokens it used and what went wrong. All 27 batches ran on 2026-12-06 and 2026-12-07 with the Antigravity CLI (`agy`) and the model `gemini-4-hydrogen-low`. Every generated sense is still `unreviewed` machine output. Neither the English senses nor the Burmese text has been checked by a Burmese reader.
 
@@ -243,7 +243,7 @@ The screen showed lines 1 to 17 of 30, so other limits for the Claude and GPT gr
 - Each batch file, its selection and its senses are in the repository under `data/batches/`, `data/selections/` and `data/entries/`.
 - The full response envelope and a performance record for each batch are under `data/runs/`, named `<batch-id>-batch-envelope.json` and `<batch-id>-batch-performance.json`.
 - The performance record holds the wall time, the time `agy` reported, the token counts, the request and response sizes and the number of senses.
-- The work is on the local branch `feat/excluded-headwords` of the repository. At the time of writing it had not been pushed or opened as a pull request, so there are no commit links yet. Each batch has its own commit, titled `feat: add batch 2026-12-06-NNN`. The code commits are `34d4f43` (array mode and batch 001), `f7d41bc` (null usage notes, with batch 003), `afe8688` (tiered selection) and `fe1ff8e` (excluded headwords). `data/excluded-headwords.json` lists the one excluded headword.
+- The work was merged into `main` of the repository in [pull request 3](https://github.com/winmetta/english-myanmar-dictionary-data/pull/3), squash commit [69ac942](https://github.com/winmetta/english-myanmar-dictionary-data/commit/69ac94254b7c5404e8baa8c6b95a631a53ce95b8). Before the squash, each batch had its own commit titled `feat: add batch 2026-12-06-NNN`, and the code changes were array mode and batch 001, null usage notes (batch 003), tiered selection, excluded headwords and the build speed-up. `data/excluded-headwords.json` lists the one excluded headword.
 
 ## Limitations and open work
 
